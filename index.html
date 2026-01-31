@@ -1,2 +1,1140 @@
-# nka-coder.github.io
-Resume website
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adamou N.K. - AI Engineer & Architect</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap">
+    <style>
+        :root {
+            --primary-color: #5D4037;
+            --secondary-color: #D7CCC8;
+            --accent-color: #26A69A;
+            --dark-color: #263238;
+            --light-color: #F5F5F5;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background-color: #fafafa;
+            color: var(--dark-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 15px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo span {
+            font-weight: 700;
+            font-size: 1.8rem;
+            color: var(--primary-color);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li a {
+            text-decoration: none;
+            color: var(--dark-color);
+            padding: 10px 15px;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links li a:hover {
+            color: var(--accent-color);
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+        }
+
+        .nav-toggle span {
+            width: 25px;
+            height: 3px;
+            background: var(--dark-color);
+            margin: 3px 0;
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-color) 0%, var(--primary-color) 100%);
+            color: white;
+            padding: 80px 20px;
+            display: flex;
+            align-items: center;
+            min-height: 90vh;
+        }
+
+        .hero-content {
+            flex: 1;
+            max-width: 600px;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .hero-content h2 {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--secondary-color);
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+        }
+
+        .btn {
+            padding: 12px 30px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: var(--accent-color);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #1e8e83;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: white;
+            border: 2px solid white;
+        }
+
+        .btn-secondary:hover {
+            background: white;
+            color: var(--dark-color);
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* Responsive Image Containers */
+        .responsive-img-container {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-radius: 50%;
+            overflow: hidden;
+            position: relative;
+            background: linear-gradient(45deg, var(--accent-color), var(--primary-color));
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease;
+            margin: 0 auto;
+        }
+
+        .responsive-img-container:hover {
+            transform: scale(1.03);
+        }
+
+        .hero .responsive-img-container {
+            width: min(100%, 400px);
+            aspect-ratio: 1/1;
+        }
+
+        .about .responsive-img-container {
+            width: min(100%, 350px);
+            aspect-ratio: 1/1;
+        }
+
+        .project-image .responsive-img-container {
+            width: 100%;
+            aspect-ratio: 16/9;
+            border-radius: 10px;
+        }
+
+        .img-content {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            width: 100%;
+            height: 100%;
+        }
+
+        .img-content i {
+            font-size: clamp(2rem, 8vw, 4rem);
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+
+        .img-content span {
+            font-size: clamp(0.9rem, 2.5vw, 1.1rem);
+            font-weight: 500;
+            opacity: 0.9;
+        }
+
+        /* Section Common Styles */
+        section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            color: var(--primary-color);
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title:after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 4px;
+            background: var(--accent-color);
+            margin: 15px auto;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about {
+            background: white;
+        }
+
+        .about-content {
+            display: flex;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .about-text {
+            flex: 2;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+        }
+
+        .about-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .about-stats {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 40px;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-number {
+            display: block;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--accent-color);
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: #666;
+        }
+
+        /* Skills Section */
+        .skills {
+            background: var(--light-color);
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .skill-category {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s;
+        }
+
+        .skill-category:hover {
+            transform: translateY(-5px);
+        }
+
+        .skill-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .skill-header i {
+            font-size: 2rem;
+            color: var(--accent-color);
+            margin-right: 15px;
+        }
+
+        .skill-header h3 {
+            color: var(--primary-color);
+        }
+
+        .skill-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 10px;
+        }
+
+        .skill-list li {
+            background: var(--secondary-color);
+            padding: 8px 15px;
+            border-radius: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+        }
+
+        .cloud-skills {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .cloud-provider {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cloud-provider i {
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            width: 30px;
+        }
+
+        /* Projects Section */
+        .projects {
+            background: white;
+        }
+
+        .project {
+            display: flex;
+            gap: 40px;
+            margin-bottom: 80px;
+            align-items: center;
+        }
+
+        .project:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .project-content {
+            flex: 1;
+        }
+
+        .project-content h3 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .project-image {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+        }
+
+        .tech-stack {
+            margin: 15px 0;
+        }
+
+        .tech-pill {
+            display: inline-block;
+            background: var(--accent-color);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        .project-links {
+            margin-top: 20px;
+        }
+
+        .project-links a {
+            display: inline-block;
+            margin-right: 15px;
+            text-decoration: none;
+            color: var(--accent-color);
+            font-weight: 500;
+        }
+
+        .project-links a i {
+            margin-right: 5px;
+        }
+
+        /* Certifications Section */
+        .certifications {
+            background: var(--light-color);
+        }
+
+        .certs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .cert-item {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .cert-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .cert-header {
+            background: var(--primary-color);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .cert-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .cert-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+        }
+
+        .cert-body {
+            padding: 25px;
+        }
+
+        .cert-desc {
+            color: #666;
+            margin-bottom: 25px;
+        }
+
+        .cert-meta {
+            display: flex;
+            justify-content: space-between;
+            color: #777;
+            font-size: 0.9rem;
+        }
+
+        .cert-date, .cert-id {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .cert-link {
+            display: block;
+            text-align: center;
+            background: var(--accent-color);
+            color: white;
+            padding: 12px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+
+        .cert-link:hover {
+            background: #1e8e83;
+        }
+
+        /* Contact Section */
+        .contact {
+            background: white;
+        }
+
+        .contact-subtitle {
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto 50px;
+            font-size: 1.1rem;
+        }
+
+        .contact-content {
+            display: flex;
+            gap: 50px;
+        }
+
+        .contact-info {
+            flex: 1;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            width: 30px;
+        }
+
+        .contact-item h3 {
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 40px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background: var(--secondary-color);
+            color: var(--primary-color);
+            border-radius: 50%;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+        }
+
+        .social-links a:hover {
+            background: var(--accent-color);
+            color: white;
+            transform: translateY(-5px);
+        }
+
+        .contact-form {
+            flex: 1;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--dark-color);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+        }
+
+        footer p {
+            margin-bottom: 10px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .hero-content h1 {
+                font-size: 2.8rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 1.5rem;
+            }
+            
+            .responsive-img-container {
+                max-width: 300px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: white;
+                flex-direction: column;
+                padding: 20px;
+                box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+            }
+
+            .nav-links.active {
+                display: flex;
+            }
+
+            .nav-toggle {
+                display: flex;
+            }
+
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding: 60px 20px;
+            }
+
+            .hero-content {
+                max-width: 100%;
+                margin-bottom: 40px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .hero-buttons {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .about-content {
+                flex-direction: column;
+            }
+
+            .about-stats {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .project, .project:nth-child(even) {
+                flex-direction: column;
+            }
+
+            .contact-content {
+                flex-direction: column;
+            }
+
+            .skills-grid, .certs-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .responsive-img-container {
+                max-width: 280px;
+                margin: 20px 0;
+            }
+            
+            .cert-meta {
+                flex-direction: column;
+                gap: 8px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+            
+            .hero-content h2 {
+                font-size: 1.2rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .responsive-img-container {
+                max-width: 240px;
+            }
+            
+            .skill-list {
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            }
+            
+            .cloud-provider {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 5px;
+            }
+            
+            .cloud-provider i {
+                margin-bottom: 5px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">
+                <span>A.N.K.</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#certs">Certifications</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+            <div class="nav-toggle">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Adamou N. K.</h1>
+            <h2>AI & Cloud Operations Expert</h2>
+            <p>Building end-to-end production ready AI & machine learning systems across GCP, Azure, and AWS</p>
+            <div class="hero-buttons">
+                <a href="#projects" class="btn btn-primary">View My Work</a>
+                <a href="#contact" class="btn btn-secondary">Get In Touch</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div class="responsive-img-container">
+                <div class="img-content">
+                    <img src="assets/images/headshot.jpg" alt="Adamou Nchange Kouotou">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <h2 class="section-title">About Me</h2>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>I am an AI Engineer & Cloud Architect passionate about bridging the gap between data science and production. I don't just build models; I architect systems that serve them reliably at scale.</p>
+                    <p>My expertise lies in designing end-to-end ML pipelines, implementing robust CI/CD practices, and leveraging cloud technologies (AWS, GCP, Azure) to ensure machine learning solutions are accurate, maintainable, monitorable, cost-effective, and secure. I bring a strategic focus on AI governance, ethical AI practices, and privacy-by-design principles.</p>
+                    <p>I hold three major cloud certifications for artificial intelligence, data engineering, and cloud architecture demonstrating cross-platform architectural mastery and a commitment to technical excellence.</p>
+                    <div class="about-stats">
+                        <div class="stat">
+                            <span class="stat-number">15+</span>
+                            <span class="stat-label">Projects Completed</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">3</span>
+                            <span class="stat-label">Cloud Certifications</span>
+                        </div>
+                        <div class="stat">
+                            <span class="stat-number">8+</span>
+                            <span class="stat-label">Years Experience</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-image">
+                    <div class="responsive-img-container">
+                        <div class="img-content">
+                            <img src="assets/images/about.png" alt="Working environment">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="skills">
+        <div class="container">
+            <h2 class="section-title">Technical Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <i class="fab fa-python"></i>
+                        <h3>ML & Data</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Python</li>
+                        <li>Gen AI</li>
+                        <li>LLM & RAG</li>
+                        <li>Agentic AI</li>
+                        <li>Classification</li>
+                        <li>Predictive ML</li>
+                        <li>Time series</li>
+                        <li>ETL & Storage</li>
+                    </ul>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <i class="fas fa-cloud"></i>
+                        <h3>Cloud Platforms</h3>
+                    </div>
+                    <div class="cloud-skills">
+                        <div class="cloud-provider">
+                            <i class="fab fa-aws"></i>
+                            <span>SageMaker, Bedrock, Lambda, ECR, S3, IAM, Kinesis</span>
+                        </div>
+                        <div class="cloud-provider">
+                            <i class="fab fa-google"></i>
+                            <span>Vertex AI, Cloud Run, GKE, BigQuery, Bigtable, Dataflow, Pub/Sub</span>
+                        </div>
+                        <div class="cloud-provider">
+                            <i class="fab fa-microsoft"></i>
+                            <span>AI Foundry, AI Search, Document Intelligence, AI Language, AI vision</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="skill-category">
+                    <div class="skill-header">
+                        <i class="fas fa-gears"></i>
+                        <h3>Privacy & Ethical AI</h3>
+                    </div>
+                    <ul class="skill-list">
+                        <li>Responsible AI</li>
+                        <li>PII Handling</li>
+                        <li>Data Breach</li>
+                        <li>PIA</li>
+                        <li>GDPR</li>
+                        <li>HIPPA</li>
+                        <li>NIST AI RMF</li>
+                        <li>POPA</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="projects">
+        <div class="container">
+            <h2 class="section-title">Featured Projects</h2>
+            
+            <div class="project">
+                <div class="project-content">
+                    <h3>
+                        <i class="fas fa-file-invoice"></i>
+                        Automated Document Processing Pipeline
+                    </h3>
+                    <div class="tech-stack">
+                        <span class="tech-pill">Azure</span>
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">Azure AI Document Intelligence</span>
+                        <span class="tech-pill">Azure Functions</span>
+                        <span class="tech-pill">Azure Blob Storage</span>
+                        <span class="tech-pill">Azure SQL</span>
+                        <span class="tech-pill">Azure Logic Apps</span>
+                    </div>
+                    <p>Architected and implemented a serverless pipeline using Azure AI Document Intelligence to automate the extraction and structuring of data from invoices, receipts, and forms. The solution leverages prebuilt and custom models to parse documents, validates extracted entities against business rules, and integrates the structured data directly into backend systems. The event-driven design, built with Azure Functions and Logic Apps, processes documents upon upload, eliminating manual workflows and reducing data entry costs by 40%.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/nka-coder/automated-document-processing-pipeline/blob/main/README.md" target="blank"><i class="fab fa-github"></i> Technical breakdown</a>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <h3>
+                        <i class="fas fa-seedling"></i>
+                        Generative AI Advisory System for Agribusiness
+                    </h3>
+                    <div class="tech-stack">
+                        <span class="tech-pill">Python</span>
+                        <span class="tech-pill">Gemini Pro API</span>
+                        <span class="tech-pill">FastAPI</span>
+                        <span class="tech-pill">LangChain</span>
+                        <span class="tech-pill">Google Cloud Run</span>
+                        <span class="tech-pill">Firestore</span>
+                        <span class="tech-pill">Prompt Engineering</span>
+                    </div>
+                    <p>Engineered an LLM advisory platform with the Gemini Pro API to automate business plan generation for farmers. I built a multi-stage prompting pipeline that guides the LLM to analyze local data and synthesize crop recommendations, financial projections, and risk strategies. The FastAPI backend, deployed on Cloud Run, processes structured inputs and outputs PDF reports. Advanced prompt techniques like few-shot learning and chain-of-thought ensure practical, context-aware plans aligned with sustainable practices.</p>
+                    <div class="project-links">
+                        <a href="https://github.com/nka-coder/generative-ai-advisory-system-for-agribusiness/tree/main" target="blank"><i class="fab fa-github"></i> Technical breakdown</a>
+                    </div>
+                </div>
+            </div>
+            <div class="project">
+            <div class="project-content">
+                <h3>
+                    <i class="fas fa-shield-alt"></i>
+                    AI-Enriched Loan Underwriting System
+                </h3>
+                <div class="tech-stack">
+                    <span class="tech-pill">Python</span>
+                    <span class="tech-pill">XGBoost</span>
+                    <span class="tech-pill">FastAPI</span>
+                    <span class="tech-pill">LangChain</span>
+                    <span class="tech-pill">GPT-4</span>
+                    <span class="tech-pill">PostgreSQL</span>
+                    <span class="tech-pill">MLflow</span>
+                    <span class="tech-pill">SHAP</span>
+                </div>
+                <p>Engineered an automated loan underwriting system using XGBoost models. An LLM pipeline (LangChain/GPT-4) extracts qualitative business insights from unstructured business plans, synthesizing them with traditional financial data into enhanced features. A FastAPI RESTful API serves real-time predictions, with MLflow managing the model lifecycle. The system automates data ingestion and enriched feature engineering, delivering instant SHAP-explained risk scores that cut review time by 50% and improve prediction accuracy.</p>
+                <div class="project-links">
+                    <a href="https://github.com/nka-coder/automated-ai-ml-credit-risk-assessment-system/tree/main" target="blank"><i class="fab fa-github"></i> Technical breakdown</a>
+                </div>
+            </div>
+            <div class="project-content">
+                <h3>
+                    <i class="fas fa-globe"></i>
+                    Real-Time IoT & Satellite Data Aggregation Pipeline
+                </h3>
+                <div class="tech-stack">
+                    <span class="tech-pill">Google Cloud Platform</span>
+                    <span class="tech-pill">Apache Beam</span>
+                    <span class="tech-pill">Pub/Sub</span>
+                    <span class="tech-pill">Dataflow</span>
+                    <span class="tech-pill">BigQuery</span>
+                    <span class="tech-pill">Cloud Functions</span>
+                </div>
+                <p>Architected a real-time pipeline for high-volume IoT and satellite data using Google Cloud. The system ingests millions of events per day via Pub/Sub, processed by Apache Beam pipelines on Dataflow for windowing, deduplication, and enrichment. Aggregated telemetry and NDVI indices are loaded into BigQuery in real-time. A serverless Cloud Functions layer triggers on data quality anomalies, enabling automated monitoring and creating a foundation for predictive analytics on asset and environmental health.</p>
+                <div class="project-links">
+                    <a href="https://github.com/nka-coder/real-time--iot-and-satellite-data-aggregation-pipeline/blob/main/README.md" target="blank"><i class="fab fa-github"></i> Technical breakdown</a>
+                </div>
+            </div>
+            </div>
+            </div>
+        </div>
+            
+
+    </section>
+
+    <!-- Certifications Section -->
+    <section id="certs" class="certifications">
+        <div class="container">
+            <h2 class="section-title">Professional Certifications</h2>
+            
+            <div class="certs-grid">
+                <div class="cert-item">
+                    <div class="cert-header">
+                        <div class="cert-icon">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <h3 class="cert-title">Google Professional Cloud Architect</h3>
+                    </div>
+                    <div class="cert-body">
+                        <p class="cert-desc">Proves skill in designing scalable, reliable GCP architectures, managing implementations, and meeting business objectives.</p>
+                        <div class="cert-meta">
+                            <span class="cert-date"><i class="far fa-calendar-alt"></i> Valid until: </span>
+                            <span class="cert-id"><i class="fas fa-hashtag"></i> ID: GCP-PCA</span>
+                        </div>
+                    </div>
+                    <a href="https://credly.com/badges/d5832d3b-4a80-4000-a22a-a1f3b7779d71/public_url" target="_blank" class="cert-link">Verify Credential</a>
+                </div>
+                
+                <div class="cert-item">
+                    <div class="cert-header">
+                        <div class="cert-icon">
+                            <i class="fab fa-google"></i>
+                        </div>
+                        <h3 class="cert-title">Google Professional Data Engineer</h3>
+                    </div>
+                    <div class="cert-body">
+                        <p class="cert-desc">Demonstrates ability to design data processing systems, operationalize ML models, and ensure solution reliability on GCP.</p>
+                        <div class="cert-meta">
+                            <span class="cert-date"><i class="far fa-calendar-alt"></i> Valid until: Sep 2027</span>
+                            <span class="cert-id"><i class="fas fa-hashtag"></i> ID: GCP-PDA</span>
+                        </div>
+                    </div>
+                    <a href="https://credly.com/badges/d5832d3b-4a80-4000-a22a-a1f3b7779d71/public_url" target="_blank" class="cert-link">Verify Credential</a>
+                </div>
+                
+                <div class="cert-item">
+                    <div class="cert-header">
+                        <div class="cert-icon">
+                            <i class="fab fa-microsoft"></i>
+                        </div>
+                        <h3 class="cert-title">Azure AI Engineer <br> Associate</h3>
+                    </div>
+                    <div class="cert-body">
+                        <p class="cert-desc">Certifies skills in designing and implementing AI solutions using Azure AI Services, Azure AI Foundry, LLMs, and Agent.</p>
+                        <div class="cert-meta">
+                            <span class="cert-date"><i class="far fa-calendar-alt"></i> Valid until: Dec 2026</span>
+                            <span class="cert-id"><i class="fas fa-hashtag"></i>ID: AZURE-AI-102</span>
+                        </div>
+                    </div>
+                    <a href="https://learn.microsoft.com/en-us/users/nchangekouotouadamou-8693/credentials/94395473a6046ad4" target="_blank" class="cert-link">Verify Credential</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="contact">
+        <div class="container">
+            <h2 class="section-title">Get In Touch</h2>
+            <p class="contact-subtitle">I'm actively seeking new opportunities in Artifficial Intelligence, Machine Learning, and Data Engineering. Feel free to reach out!</p>
+            
+            <div class="contact-content">
+                <div class="contact-info">
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Edmonton, Alberta, Canada / Open to Remote</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <h3>Phone:</h3>
+                            <p>+1 (825) 889 9991</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <h3>Email</h3>
+                            <p>nchangekouotou@gmail.com</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <h3>Availability</h3>
+                            <p>Available for new opportunities</p>
+                        </div>
+                    </div>
+                    <div class="social-links">
+                        <a href="https://www.linkedin.com/in/nchangekouotou/" target="_blank"><i class="fab fa-linkedin"></i></a>
+                        <a href="https://github.com/nka-coder" target="_blank"><i class="fab fa-github"></i></a>
+                        <!--
+                        <a href="#"><i class="fab fa-twitter" target="_blank"></i></a>
+                        <a href="#"><i class="fas fa-blog" target="_blank"></i></a>
+                        -->
+                    </div>
+                </div>
+                
+                <form class="contact-form">
+                    <div class="form-group">
+                        <input type="text" placeholder="Your Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" placeholder="Your Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" placeholder="Subject" required>
+                    </div>
+                    <div class="form-group">
+                        <textarea placeholder="Your Message" rows="5" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 Adamou N.K. All rights reserved.</p>
+            <p>Designed and built with ❤️ for AI & Cloud excellence</p>
+        </div>
+    </footer>
+
+    <script>
+        // Simple JavaScript for mobile navigation toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const navToggle = document.querySelector('.nav-toggle');
+            const navLinks = document.querySelector('.nav-links');
+            
+            navToggle.addEventListener('click', function() {
+                navLinks.classList.toggle('active');
+            });
+            
+            // Close mobile nav when a link is clicked
+            document.querySelectorAll('.nav-links a').forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth < 768) {
+                        navLinks.classList.remove('active');
+                    }
+                });
+            });
+            
+            // Animation for elements when they come into view
+            const animateOnScroll = function() {
+                const elements = document.querySelectorAll('.skill-category, .project, .cert-item');
+                
+                elements.forEach(element => {
+                    const position = element.getBoundingClientRect();
+                    
+                    if (position.top < window.innerHeight - 100) {
+                        element.style.opacity = 1;
+                        element.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            
+            // Set initial state for animation
+            document.querySelectorAll('.skill-category, .project, .cert-item').forEach(element => {
+                element.style.opacity = 0;
+                element.style.transform = 'translateY(50px)';
+                element.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+            });
+            
+            window.addEventListener('scroll', animateOnScroll);
+            // Trigger once on load
+            animateOnScroll();
+        });
+    </script>
+</body>
+</html>
